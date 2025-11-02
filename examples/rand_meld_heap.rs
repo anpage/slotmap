@@ -19,7 +19,7 @@ struct Node<T> {
 
 struct RandMeldHeap<T: Ord> {
     sm: SlotMap<HeapKey, Node<T>>,
-    rng: std::num::Wrapping<u32>,
+    rng: std::num::Wrapping<u16>,
     root: HeapKey,
 }
 
@@ -27,7 +27,7 @@ impl<T: Ord + std::fmt::Debug> RandMeldHeap<T> {
     pub fn new() -> Self {
         Self {
             sm: SlotMap::with_key(),
-            rng: std::num::Wrapping(0xdead_beef),
+            rng: std::num::Wrapping(0xdead),
             root: HeapKey::null(),
         }
     }
